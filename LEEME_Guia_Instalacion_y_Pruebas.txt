@@ -1,0 +1,65 @@
+================================================================================
+  APIA · ASISTENTE PEDAGÓGICO CON IA (UNM) — GUÍA DE INSTALACIÓN Y PRUEBAS
+  Edición Standalone Universal (100% compatible Windows x32 y x64)
+================================================================================
+
+1. QUÉ INCLUYE ESTE PAQUETE
+---------------------------
+Esta versión autónoma contiene la aplicación completa con las carreras, materias,
+áreas epistémicas y usuarios institucionales actualmente cargados, además de la
+posibilidad de agregar nuevos contenidos, programas, actividades y usuarios:
+
+  - Consola de Gobierno Curricular y Laboratorio (/backoffice)
+  - Bitácora Pedagógica del Docente (/docente)
+  - Portal del Estudiante con Tutor Socrático (/estudiante)
+  - Módulo integrado "Reporte de Pruebas" (botón inferior izquierdo) para anotar
+    observaciones y exportar un informe Word (.docx) o texto (.txt).
+
+2. CÓMO INSTALAR O EJECUTAR (NO REQUIERE PERMISOS DE ADMINISTRADOR)
+-------------------------------------------------------------------
+Opción A — Instalador (APIA_UNM_Setup.exe):
+  1. Hacé doble clic en APIA_UNM_Setup.exe.
+  2. Si aparece el aviso azul de Windows SmartScreen ("Windows protegió su PC"):
+     hacé clic en "Más información" y luego en "Ejecutar de todas formas".
+  3. Seguí el asistente (Siguiente -> Instalar -> Finalizar). Se instala en tu
+     carpeta de usuario sin pedir clave de Administrador y crea un acceso directo
+     en el Escritorio ("APIA - Tutor IA UNM").
+
+Opción B — Versión Portable (APIA_UNM_Portable.zip, ideal para pendrive):
+  1. Descomprimí el archivo ZIP en una carpeta de tu PC o pendrive.
+  2. Ejecutá APIA_UNM.exe dentro de la carpeta APIA_UNM_Portable.
+
+Al iniciarse, se abrirá una consola negra (dejala abierta mientras usás la app)
+y tu navegador abrirá automáticamente http://127.0.0.1:8000/backoffice.
+Para acceder a la Bitácora Docente podés usar el enlace "Bitácora Docente" del
+menú lateral izquierdo o ingresar a http://127.0.0.1:8000/docente.
+
+3. CONFIGURAR CLAVE DE IA GRATUITA (BÓVEDA BYOK) — RECOMENDADO
+--------------------------------------------------------------
+Sin clave de IA, la plataforma funciona en modo heurístico local. Para evaluar
+la generación real con Inteligencia Artificial (análisis de programas, diseño de
+casos situados, simulaciones y evaluación asistida):
+
+  1. Conseguí una clave gratuita en cualquiera de estos proveedores:
+     - Google Gemini (recomendado): https://aistudio.google.com/app/apikey
+     - Groq (alternativa rápida):   https://console.groq.com/keys
+  2. En la barra superior derecha de APIA, hacé clic en el ícono de la llave
+     (Bóveda de Claves API / BYOK).
+  3. Pegá la clave y presioná "Guardar Claves". Queda cifrada localmente en tu PC.
+
+4. CÓMO GENERAR EL REPORTE DE SUGERENCIAS Y MEJORAS
+---------------------------------------------------
+En TODAS las pantallas (Consola, Bitácora Docente y Vista de Estudiante) verás
+un botón negro en la esquina inferior izquierda: "Reporte de Pruebas".
+
+  1. Hacé clic cuando quieras anotar un bug, una idea de mejora, un comentario de
+     diseño o una valoración pedagógica.
+  2. El sistema captura automáticamente en qué vista, pestaña y rol estabas.
+  3. Tus notas se guardan en una base aparte (no se borran aunque limpies los
+     datos de prueba de la plataforma).
+  4. Al terminar de probar, presioná "Descargar Reporte Word (.docx)" o ".TXT"
+     y enviá el archivo generado por correo o Google Drive.
+
+================================================================================
+Universidad Nacional de Moreno (UNM) · STIC
+================================================================================

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitácora Pedagógica • Cátedras UNM</title>
+  <link rel="icon" type="image/png" href="/static/logo_unm.png">
+  <script src="/static/vendor/tailwindcss.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .brand-emerald { background-color: #0d5f4e; }
+    .brand-emerald-hover:hover { background-color: #0a4b3d; }
+    .text-brand-emerald { color: #0d5f4e; }
+    .sidebar-link { transition: all 0.15s ease; cursor: pointer; }
+    .sidebar-link.active {
+      background-color: #0d5f4e;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+    .sidebar-link:not(.active) {
+      color: #475569;
+    }
+    .sidebar-link:not(.active):hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex bg-[#f8fafc] text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- ========================================================================= -->
+  <!-- SIDEBAR IZQUIERDO COMPLETO -->
+  <!-- ========================================================================= -->
+  <aside class="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0 min-h-screen sticky top-0 h-screen select-none z-30">
+    <!-- Header Institucional del Sidebar -->
+    <div class="p-6 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <img src="/static/logo_unm.png" alt="UNM" class="h-9 w-auto object-contain">
+        <div>
+          <h1 class="text-sm font-bold text-slate-900 leading-tight">Universidad Nacional<br>de Moreno</h1>
+          <p class="text-[11px] text-slate-400 font-medium mt-0.5">Académica • Ciclo lectivo 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegación del Sidebar (Navegación SPA de 9 Módulos) -->
+    <nav class="flex-1 overflow-y-auto custom-scroll px-3 py-4 space-y-6 text-xs font-semibold">
+      <!-- Sección: BITÁCORA PEDAGÓGICA -->
+      <div>
+        <p class="px-3 text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-2">Bitácora Pedagógica</p>
+        <ul class="space-y-1">
+          <li>
+            <button type="button" class="sidebar-link active w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left" data-view="bitacora">
+              <span class="text-sm">📓</span>
+              <span>Bitácora</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left" data-view="continuidad">
+              <span class="text-sm">🔄</span>
+              <span>Continuidad pedagógica</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left" data-view="planificacion">
+              <span class="text-sm">📅</span>
+              <span>Planificación anual</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left" data-view="trabajo">
+              <span class="text-sm">💼</span>
+              <span>Mi trabajo docente</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sección: COORDINACIÓN -->
+      <div>
+        <p class="px-3 text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-2">Coordinación</p>
+        <ul class="space-y-1">
+          <li>
+            <button type="button" class="sidebar-link w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left font-medium" data-view="seguimiento">
+              <span class="text-sm">📊</span>
+              <span>Panel de seguimiento</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sección: OTROS MÓDULOS -->
+      <div>
+        <p class="px-3 text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-2">Otros Módulos</p>
+        <ul class="space-y-1">
+          <li>
+            <button type="button" class="sidebar-link w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left font-medium" data-view="comunicados">
+              <span class="text-sm">📢</span>
+              <span>Comunicados</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left font-medium" data-view="docentes">
+              <span class="text-sm">👥</span>
+              <span>Docentes</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left font-medium" data-view="materias">
+              <span class="text-sm">📚</span>
+              <span>Materias</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-left font-medium" data-view="periodos">
+              <span class="text-sm">🗓️</span>
+              <span>Períodos</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Footer del Sidebar: Perfil del Docente -->
+    <div class="p-4 border-t border-slate-100 bg-slate-50/50">
+      <div class="flex items-center gap-3">
+        <div id="userAvatarCircle" class="w-9 h-9 rounded-full bg-[#0d5f4e] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+          UNM
+        </div>
+        <div class="min-w-0 flex-1">
+          <p id="lblSidebarTeacherName" class="text-xs font-bold text-slate-800 truncate">Docente de Cátedra</p>
+          <p id="lblSidebarTeacherRole" class="text-[11px] text-slate-500 truncate">Académica • UNM</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- CONTENIDO PRINCIPAL (SPA CONTAINER PARA LOS 9 MÓDULOS) -->
+  <!-- ========================================================================= -->
+  <main class="flex-1 flex flex-col min-w-0 min-h-screen bg-[#f8fafc] overflow-y-auto custom-scroll">
+
+    <!-- ===================================================================== -->
+    <!-- 1. VISTA: BITÁCORA (TIMELINE SEMANAL Y KPIS) -->
+    <!-- ===================================================================== -->
+    <section id="viewBitacora" class="spa-view block">
+      <header class="px-8 pt-8 pb-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase font-bold tracking-widest text-slate-400 mb-1">Bitácora Pedagógica</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Bitácora</h2>
+            <p class="text-xs text-slate-500 mt-1">Registro de tus clases, semana por semana.</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <select id="selCourseFilter" class="bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl px-4 py-2.5 pr-8 shadow-2xs hover:border-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                <option value="all">Todos los cursos</option>
+              </select>
+            </div>
+            <button id="btnOpenNewClassModal" class="brand-emerald brand-emerald-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer">
+              <span class="text-sm leading-none">+</span>
+              <span>Nueva clase</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- KPIs Superiores -->
+      <section class="px-8 py-2">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs">
+            <p class="text-xs font-medium text-slate-500">Clases dictadas</p>
+            <p id="kpiClassesCompleted" class="text-3xl font-bold text-slate-900 mt-2">6</p>
+            <p class="text-[11px] text-slate-400 mt-1">en las semanas cargadas</p>
+          </div>
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs">
+            <p class="text-xs font-medium text-slate-500">Planificadas próximas</p>
+            <p id="kpiClassesPlanned" class="text-3xl font-bold text-slate-900 mt-2">6</p>
+            <p id="kpiClassesPlannedSub" class="text-[11px] text-slate-400 mt-1">desde hoy, mié 25/11</p>
+          </div>
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-medium text-slate-500">Avance sobre la planificación anual</p>
+              <p id="kpiProgressPct" class="text-3xl font-bold text-slate-900 mt-2">35%</p>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
+              <div id="kpiProgressBar" class="brand-emerald h-1.5 rounded-full transition-all duration-500" style="width: 35%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Banner con Candado -->
+      <section class="px-8 py-3">
+        <div class="bg-white/80 border border-slate-200/90 rounded-2xl p-3.5 px-4 flex items-center gap-3 text-xs text-slate-600 shadow-2xs">
+          <span class="text-slate-400 text-sm">🔒</span>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Las semanas se listan a medida que cargás clases. Los días de dictado y el calendario institucional los define preceptoría / dirección.
+          </p>
+        </div>
+      </section>
+
+      <!-- Acordeones Semanales y Tablas -->
+      <section class="px-8 pb-12 pt-2 space-y-6" id="weeksContainer">
+        <!-- Render dinámico -->
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. VISTA: CONTINUIDAD PEDAGÓGICA (ALERTAS Y TRAYECTORIAS) -->
+    <!-- ===================================================================== -->
+    <section id="viewContinuidad" class="spa-view hidden">
+      <header class="px-8 pt-8 pb-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase font-bold tracking-widest text-slate-400 mb-1">Bitácora Pedagógica</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Continuidad Pedagógica</h2>
+            <p class="text-xs text-slate-500 mt-1">Seguimiento de trayectorias, alertas de ausentismo y nudos conceptuales.</p>
+          </div>
+          <button id="btnNewPedagogicalAlert" class="brand-emerald brand-emerald-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>➕</span>
+            <span>Registrar Alerta</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Semáforo de Riesgo Resumen -->
+      <section class="px-8 py-2">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white border border-red-200/80 rounded-2xl p-5 shadow-2xs border-l-4 border-l-red-500">
+            <p class="text-xs font-semibold text-red-600 uppercase tracking-wider">Atención Crítica</p>
+            <p id="contCriticalCount" class="text-3xl font-bold text-slate-900 mt-2">0</p>
+            <p class="text-[11px] text-slate-400 mt-1">Ausentismo reiterado o baja nota</p>
+          </div>
+          <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-2xs border-l-4 border-l-amber-500">
+            <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Seguimiento Preventivo</p>
+            <p id="contMediumCount" class="text-3xl font-bold text-slate-900 mt-2">0</p>
+            <p class="text-[11px] text-slate-400 mt-1">Dificultad conceptual o 2 faltas</p>
+          </div>
+          <div class="bg-white border border-emerald-200/80 rounded-2xl p-5 shadow-2xs border-l-4 border-l-emerald-500">
+            <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Trayectoria Regular</p>
+            <p id="contRegularCount" class="text-3xl font-bold text-slate-900 mt-2">0</p>
+            <p class="text-[11px] text-slate-400 mt-1">Buen desempeño y asistencia plena</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lista de Estudiantes y Alertas -->
+      <section class="px-8 py-4 pb-12">
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">Nómina de Estudiantes y Semáforo de Continuidad</h3>
+            <span class="text-xs text-slate-400" id="contCourseSubtitle">Comisión Activa</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="text-[10px] uppercase font-bold tracking-wider text-slate-400 border-b border-slate-100 bg-slate-50/50">
+                  <th class="py-3 px-6 font-semibold">Estudiante</th>
+                  <th class="py-3 px-6 font-semibold">DNI / Legajo</th>
+                  <th class="py-3 px-6 font-semibold text-center">Asistencias</th>
+                  <th class="py-3 px-6 font-semibold text-center">Última Nota</th>
+                  <th class="py-3 px-6 font-semibold text-center">Semáforo</th>
+                  <th class="py-3 px-6 font-semibold">Diagnóstico Pedagógico</th>
+                  <th class="py-3 px-6 font-semibold text-right">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="contStudentsTbody" class="divide-y divide-slate-100">
+                <!-- Render dinámico -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. VISTA: PLANIFICACIÓN ANUAL (PROGRAMA DE CÁTEDRA) -->
+    <!-- ===================================================================== -->
+    <section id="viewPlanificacion" class="spa-view hidden">
+      <header class="px-8 pt-8 pb-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase font-bold tracking-widest text-slate-400 mb-1">Bitácora Pedagógica</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Planificación Anual</h2>
+            <p class="text-xs text-slate-500 mt-1">Unidades temáticas, núcleos de aprendizaje y bibliografía oficial.</p>
+          </div>
+          <a href="/backoffice" class="text-xs text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-xl font-bold border border-emerald-200 transition flex items-center gap-1.5">
+            <span>⚙️</span>
+            <span>Editar Programa en Backoffice</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Resumen de Avance Real de Unidades -->
+      <section class="px-8 py-2">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div>
+              <span id="planSubjectTitle" class="text-base font-bold text-slate-900">Materia de Cátedra</span>
+              <p class="text-xs text-slate-500" id="planCommissionSubtitle">Comisión A • 16 clases anuales planificadas</p>
+            </div>
+            <div class="text-right">
+              <span id="planProgressLabel" class="text-2xl font-bold text-emerald-700">35%</span>
+              <p class="text-[11px] text-slate-400">Avance curricular ponderado</p>
+            </div>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div id="planProgressBar" class="brand-emerald h-2 rounded-full transition-all duration-500" style="width: 35%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabla de Unidades Curriculares -->
+      <section class="px-8 py-4 pb-12">
+        <div class="space-y-4" id="planUnitsContainer">
+          <!-- Render dinámico de unidades -->
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. VISTA: MI TRABAJO DOCENTE (CARGA Y FICHA ACADÉMICA) -->
+    <!-- ===================================================================== -->
+    <section id="viewTrabajo" class="spa-view hidden">
+      <header class="px-8 pt-8 pb-4">
+        <div>
+          <p class="text-[11px] uppercase font-bold tracking-widest text-slate-400 mb-1">Bitácora Pedagógica</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Mi Trabajo Docente</h2>
+          <p class="text-xs text-slate-500 mt-1">Ficha de asignaciones, carga horaria y métricas de desempeño.</p>
+        </div>
+      </header>
+
+      <section class="px-8 py-2">
+        <!-- Ficha de Perfil -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-[#0d5f4e] text-white flex items-center justify-center font-bold text-lg shadow-sm" id="workloadAvatar">
+                UNM
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-slate-900" id="workloadName">Docente de Cátedra</h3>
+                <p class="text-xs text-slate-500 font-medium" id="workloadDept">Universidad Nacional de Moreno</p>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-semibold border border-slate-200" id="workloadLegajo">Legajo: —</span>
+                  <span class="text-[11px] bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded font-semibold border border-emerald-200">Docente</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 text-center">
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                <p class="text-xs text-slate-400 font-semibold uppercase">Cursos</p>
+                <p class="text-xl font-bold text-slate-800 mt-0.5" id="workloadCoursesCount">0</p>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                <p class="text-xs text-slate-400 font-semibold uppercase">Alumnos</p>
+                <p class="text-xl font-bold text-slate-800 mt-0.5" id="workloadStudentsCount">0</p>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                <p class="text-xs text-slate-400 font-semibold uppercase">Hs/Semana</p>
+                <p class="text-xl font-bold text-slate-800 mt-0.5" id="workloadHoursCount">0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cátedras y Comisiones Asignadas -->
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100">
+            <h4 class="text-sm font-bold text-slate-800">Cátedras y Comisiones Asignadas</h4>
+          </div>
+          <div class="divide-y divide-slate-100" id="workloadCoursesList">
+            <!-- Render dinámico -->
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. VISTA: PANEL DE SEGUIMIENTO (COORDINACIÓN) -->
+    <!-- ===================================================================== -->
+    <section id="viewSeguimiento" class="spa-view hidden">
+      <header class="px-8 pt-8 pb-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase font-bold tracking-widest text-slate-400 mb-1">Coordinación Académica</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Panel de Seguimiento</h2>
+            <p class="text-xs text-slate-500 mt-1">Supervisión integral de cátedras, heatmaps epistémicos y avance de cohortes.</p>
+          </div>
+          <a href="/backoffice" class="brand-emerald brand-emerald-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>🏛️</span>
+            <span>Abrir Consola Backoffice Completa</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="px-8 py-2 pb-12">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-4">
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-800">Vista Ejecutiva de Coordinación</span>
+            <span class="text-xs bg-purple-50 text-purple-700 px-2 py-0.5 rounded font-semibold border border-purple-200">Acceso Superior</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Como integrante de cátedra y coordinación, puedes supervisar la articulación interdisciplinar, la matriz de correlatividades y los indicadores de retención por cohorte en la Consola de Gobierno Curricular de Tutor V2.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+              <h5 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span>🔥</span>
+                <span>Heatmap Epistémico de Cátedras</span>
+              </h5>
+              <p class="text-[11px] text-slate-500 mt-1">Visualiza las áreas de conocimiento consolidadas vs. aquellas que presentan alertas conceptuales en las entregas de los estudiantes.</p>
+              <a href="/backoffice" class="mt-3 inline-block text-xs text-blue-700 font-bold hover:underline">Ver mapa de calor →</a>
+            </div>
+
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+              <h5 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span>📐</span>
+                <span>Matriz de Doble Entrada y RAG</span>
+              </h5>
+              <p class="text-[11px] text-slate-500 mt-1">Inspecciona la coherencia curricular entre materias correlativas y contenidos mínimos acreditados por CONEAU.</p>
+              <a href="/backoffice" class="mt-3 inline-block text-xs text-blue-700 font-bold hover:underline">Ver matriz de carrera →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. VISTA: COMUNICADOS (TABLÓN DE CÁTEDRA) -->
+    <!-- ===================================================================== -->
+    <section id="viewComunicados" class="spa-view hidden">
+      <header class="px-8 pt-8 pb-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase font-bold tracking-widest text-slate-400 mb-1">Otros Módulos</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Comunicados</h2>
+            <p class="text-xs text-slate-500 mt-1">Avisos de cátedra, pautas de examen y fechas de entrega para los estudiantes.</p>
+          </div>
+          <button id="btnNewAnnouncement" class="brand-emerald brand-emerald-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-2">
+            <span>📢</span>
+            <span>+ Nuevo Comunicado</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="px-8 py-2 pb-12 space-y-4" id="announcementsContainer">
+        <!-- Render dinámico -->
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. VISTA: DOCENTES (EQUIPO DE CÁTEDRA) -->
+    <!-- ===================================================================== -->
+    <section id="viewDocentes" class="spa-view hidden">
+      <header class="px-8 pt-8 pb-4">
+        <div>
+          <p class="text-[11px] uppercase font-bold tracking-widest text-slate-400 mb-1">Otros Módulos</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Docentes</h2>
+          <p class="text-xs text-slate-500 mt-1">Directorio de profesores y equipo de cátedra de la universidad.</p>
+        </div>
+      </header>
+
+      <section class="px-8 py-2 pb-12">
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h4 class="text-sm font-bold text-slate-800">Profesores y Cátedras UNM</h4>
+          </div>
+          <div class="divide-y divide-slate-100" id="colleaguesList">
+            <!-- Render dinámico -->
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. VISTA: MATERIAS (PLAN DE ESTUDIOS) -->
+    <!-- ===================================================================== -->
+    <section id="viewMaterias" class="spa-view hidden">
+      <header class="px-8 pt-8 pb-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase font-bold tracking-widest text-slate-400 mb-1">Otros Módulos</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Materias</h2>
+            <p class="text-xs text-slate-500 mt-1">Estructura curricular de asignaturas y años de cursada oficiales.</p>
+          </div>
+          <a href="/backoffice" class="text-xs text-blue-700 bg-blue-50 hover:bg-blue-100 px-4 py-2.5 rounded-xl font-bold border border-blue-200 transition">
+            Ver Malla Completa en Backoffice →
+          </a>
+        </div>
+      </header>
+
+      <section class="px-8 py-2 pb-12">
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h4 class="text-sm font-bold text-slate-800">Materias de la Carrera Activa</h4>
+            <span class="text-xs text-slate-400">UNM Oficial</span>
+          </div>
+          <div class="divide-y divide-slate-100" id="subjectsCatalogList">
+            <!-- Render dinámico -->
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. VISTA: PERÍODOS ACADÉMICOS -->
+    <!-- ===================================================================== -->
+    <section id="viewPeriodos" class="spa-view hidden">
+      <header class="px-8 pt-8 pb-4">
+        <div>
+          <p class="text-[11px] uppercase font-bold tracking-widest text-slate-400 mb-1">Otros Módulos</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Períodos Académicos</h2>
+          <p class="text-xs text-slate-500 mt-1">Calendario oficial del ciclo lectivo 2026: cuatrimestres, recesos y turnos de examen.</p>
+        </div>
+      </header>
+
+      <section class="px-8 py-2 pb-12">
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100">
+            <h4 class="text-sm font-bold text-slate-800">Cronograma Institucional 2026</h4>
+          </div>
+          <div class="divide-y divide-slate-100" id="periodsTimelineList">
+            <!-- Render dinámico -->
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: NUEVA CLASE / EDITAR CLASE -->
+  <!-- ========================================================================= -->
+  <div id="modalClassForm" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 id="modalClassFormTitle" class="text-sm font-bold text-slate-900">Registrar Clase en la Bitácora</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Asienta el tema, la fecha y el estado de la sesión</p>
+        </div>
+        <button id="btnCloseModalClassForm" class="text-slate-400 hover:text-slate-700 text-xl font-light leading-none">&times;</button>
+      </div>
+
+      <form id="formClass" class="p-6 space-y-4 overflow-y-auto custom-scroll flex-1">
+        <input type="hidden" id="editSessionId" value="">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Curso / Materia *</label>
+            <select id="inpFormAssignment" required class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha de la Clase *</label>
+            <input type="date" id="inpFormDate" required class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Estado de la Clase</label>
+            <select id="inpFormStatus" class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="Dictada">Dictada</option>
+              <option value="Planificada" selected>Planificada</option>
+              <option value="Adelantada">Adelantada</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Modalidad de Dictado</label>
+            <select id="inpFormModality" class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="presencial">Presencial (Aula)</option>
+              <option value="taller">Taller / Laboratorio</option>
+              <option value="virtual_sincronica">Virtual Sincrónica</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Eje / Tema Abordado *</label>
+          <input type="text" id="inpFormTopic" required placeholder="Ej: Funciones lineales: pendiente y ordenada al origen" class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Notas Pedagógicas y Observaciones (Opcional)</label>
+          <textarea id="inpFormNotes" rows="3" placeholder="¿Qué conceptos costaron a los estudiantes? Dificultades observadas..." class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button type="button" id="btnCancelClassForm" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-xl transition font-medium">Cancelar</button>
+          <button type="submit" class="brand-emerald brand-emerald-hover text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-xs transition">
+            Guardar en Bitácora
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: PUENTE INTELIGENTE TUTOR V2 -->
+  <!-- ========================================================================= -->
+  <div id="modalAIChallenge" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="brand-emerald text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] bg-white/20 text-emerald-200 px-2 py-0.5 rounded font-bold uppercase tracking-wider">Tutor IA • Puente de Cátedra</span>
+          <h3 class="text-sm font-bold mt-1">Generar Evaluación Vinculada a esta Clase</h3>
+        </div>
+        <button id="btnCloseModalAI" class="text-white/80 hover:text-white text-xl font-light">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-4 overflow-y-auto custom-scroll flex-1">
+        <input type="hidden" id="aiSessionId" value="">
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Clase Seleccionada</p>
+          <p id="aiClassCourse" class="text-xs font-bold text-slate-800 mt-0.5">3° A • Matemática</p>
+          <p id="aiClassTopic" class="text-xs text-slate-600 font-medium">Tema: —</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Formato del Desafío</label>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <label class="border border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:border-emerald-500 transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50">
+              <input type="radio" name="aiFormat" value="cuestionario" checked class="text-emerald-600">
+              <p class="font-bold text-slate-800 mt-1">📝 Cuestionario</p>
+              <p class="text-[10px] text-slate-400">Bloom 2 y 4</p>
+            </label>
+            <label class="border border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:border-emerald-500 transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50">
+              <input type="radio" name="aiFormat" value="problema" class="text-emerald-600">
+              <p class="font-bold text-slate-800 mt-1">💼 Caso Situado</p>
+              <p class="text-[10px] text-slate-400">En dos tiempos</p>
+            </label>
+            <label class="border border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:border-emerald-500 transition has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/50">
+              <input type="radio" name="aiFormat" value="simulacion" class="text-emerald-600">
+              <p class="font-bold text-slate-800 mt-1">🧪 Simulación</p>
+              <p class="text-[10px] text-slate-400">What-If</p>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Ítems / Preguntas</label>
+            <select id="aiQuestionCount" class="w-full text-xs rounded-xl border-slate-300 border p-2 focus:ring-2 focus:ring-emerald-500">
+              <option value="3">3 preguntas (Ágil)</option>
+              <option value="5" selected>5 preguntas (Estándar)</option>
+              <option value="8">8 preguntas (Exhaustivo)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de Respuesta</label>
+            <select id="aiQuestionType" class="w-full text-xs rounded-xl border-slate-300 border p-2 focus:ring-2 focus:ring-emerald-500">
+              <option value="opcion_multiple">Opción Múltiple</option>
+              <option value="desarrollo">Desarrollo Abierto</option>
+              <option value="verdadero_falso">Verdadero / Falso</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Consigna Docente Adicional (Opcional)</label>
+          <input type="text" id="aiCustomPrompt" placeholder="Ej: Poner foco en las soluciones gráficas..." class="w-full text-xs rounded-xl border-slate-300 border p-2 focus:ring-2 focus:ring-emerald-500">
+        </div>
+
+        <!-- Caja de Resultado Exitoso -->
+        <div id="aiResultBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-2">
+          <p class="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+            <span>✅</span>
+            <span id="aiResultTitle">Desafío Generado con Éxito</span>
+          </p>
+          <div class="flex items-center gap-2">
+            <input type="text" id="aiResultShareUrl" readonly class="text-xs font-mono bg-white border border-slate-200 rounded-lg p-2 flex-1 text-slate-700">
+            <button type="button" id="btnCopyAILink" class="text-xs bg-slate-800 hover:bg-slate-900 text-white px-3 py-2 rounded-lg font-semibold transition">Copiar</button>
+            <a id="btnPreviewAIStudent" href="#" target="_blank" class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 rounded-lg font-semibold transition">Probar</a>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button type="button" id="btnCancelAIModal" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-xl transition font-medium">Cerrar</button>
+          <button type="button" id="btnTriggerAICreation" class="brand-emerald brand-emerald-hover text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-xs transition flex items-center gap-2">
+            <span id="aiSpinner" class="hidden animate-spin">⏳</span>
+            <span>⚡ Generar Desafío con IA</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: REGISTRAR ALERTA DE CONTINUIDAD PEDAGÓGICA -->
+  <!-- ========================================================================= -->
+  <div id="modalAlertForm" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Registrar Alerta de Continuidad</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Seguimiento pedagógico y plan de acompañamiento</p>
+        </div>
+        <button id="btnCloseModalAlert" class="text-slate-400 hover:text-slate-700 text-xl font-light">&times;</button>
+      </div>
+
+      <form id="formAlert" class="p-6 space-y-4 overflow-y-auto custom-scroll flex-1">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Estudiante *</label>
+          <select id="inpAlertStudent" required class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <!-- Dinámico -->
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nivel de Riesgo</label>
+            <select id="inpAlertRiskLevel" class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="medio">🟡 Medio (Preventivo)</option>
+              <option value="critico">🔴 Crítico (Urgente)</option>
+              <option value="bajo">🟢 Bajo (Monitoreo)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Motivo Principal</label>
+            <select id="inpAlertReason" class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="ausentismo_reiterado">Ausentismo reiterado</option>
+              <option value="dificultad_evaluativa">Dificultad en evaluaciones</option>
+              <option value="desvinculacion">Riesgo de desvinculación</option>
+              <option value="solicitud_apoyo">Solicitud de apoyo del alumno</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Observaciones y Plan de Acción</label>
+          <textarea id="inpAlertObs" rows="3" required placeholder="Detallar la dificultad observada o plan socrático de refuerzo..." class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button type="button" id="btnCancelAlertForm" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-xl transition font-medium">Cancelar</button>
+          <button type="submit" class="brand-emerald brand-emerald-hover text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-xs transition">
+            Guardar Alerta
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: NUEVO COMUNICADO DE CÁTEDRA -->
+  <!-- ========================================================================= -->
+  <div id="modalAnnouncementForm" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Publicar Comunicado de Cátedra</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Aviso dirigido a los estudiantes de la comisión</p>
+        </div>
+        <button id="btnCloseModalAnn" class="text-slate-400 hover:text-slate-700 text-xl font-light">&times;</button>
+      </div>
+
+      <form id="formAnnouncement" class="p-6 space-y-4 overflow-y-auto custom-scroll flex-1">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Título del Comunicado *</label>
+          <input type="text" id="inpAnnTitle" required placeholder="Ej: Fecha límite de entrega de Trabajo Práctico" class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Mensaje para los Alumnos *</label>
+          <textarea id="inpAnnBody" rows="4" required placeholder="Redactar el cuerpo del aviso..." class="w-full text-xs font-medium rounded-xl border-slate-300 border p-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="inpAnnUrgent" class="rounded text-emerald-600 focus:ring-emerald-500">
+          <label for="inpAnnUrgent" class="text-xs font-semibold text-slate-700 cursor-pointer">Marcar como comunicado urgente</label>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button type="button" id="btnCancelAnnForm" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-xl transition font-medium">Cancelar</button>
+          <button type="submit" class="brand-emerald brand-emerald-hover text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-xs transition">
+            Publicar Aviso
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de Notificaciones -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl text-xs z-50 transition-all duration-300 transform translate-y-20 opacity-0 flex items-center gap-2">
+    <span id="toastIcon">ℹ️</span>
+    <span id="toastMsg">Notificación</span>
+  </div>
+
+  <script src="/static/docente.js?v=20261125_v3"></script>
+  <script src="/static/feedback_reporter.js?v=20261209_v1"></script>
+</body>
+</html>

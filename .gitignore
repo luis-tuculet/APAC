@@ -1,0 +1,37 @@
+# Entornos virtuales y caché de Python
+.venv/
+.venv_win32/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Secretos y credenciales locales (NUNCA versionar)
+.env
+.env.*
+!.env.example
+storage/.vault_key
+
+# Artefactos de compilación, instaladores y backups locales
+build/
+dist/
+.backups/
+scratch/
+
+# Cachés pesados y archivos temporales de SQLite / RAG
+storage/chroma_db/
+storage/hf_cache/
+storage/rag_index.db
+storage/feedback_report.db
+storage/tutor_checkpoint_pre_mejoras.db
+storage/*.db-wal
+storage/*.db-shm
+/tutor.db
+
+# Sistema operativo e IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

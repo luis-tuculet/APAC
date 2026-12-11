@@ -1,0 +1,15 @@
+Departamento,Carrera,AnioNivel,CodigoMateria,NombreMateria,AreaPrincipal,AreasSecundarias
+Ciencias Aplicadas y Tecnología,Diseño Industrial,1,DI-101,Matemática General,Modelado Físico-Matemático,
+Ciencias Aplicadas y Tecnología,Diseño Industrial,1,DI-102,Geometría Descriptiva,Morfología Arte y Proyecto,Modelado Físico-Matemático
+Ciencias Aplicadas y Tecnología,Diseño Industrial,1,DI-103,Taller de Diseño I,Morfología Arte y Proyecto,
+Ciencias Aplicadas y Tecnología,Diseño Industrial,2,DI-201,Física Aplicada,Modelado Físico-Matemático,
+Ciencias Aplicadas y Tecnología,Diseño Industrial,2,DI-202,Taller de Diseño II,Morfología Arte y Proyecto,Modelado Físico-Matemático
+Ciencias Aplicadas y Tecnología,Diseño Industrial,3,DI-301,Tecnología de Materiales,Sistemas y Tecnologías,Modelado Físico-Matemático
+Ciencias Sociales y Humanidades,Licenciatura en Comunicación Social,1,CS-101,Ética y Deontología Periodística,Marco Ético-Jurídico,
+Ciencias Sociales y Humanidades,Licenciatura en Comunicación Social,1,CS-102,Legislación de la Comunicación,Marco Ético-Jurídico,
+Ciencias Sociales y Humanidades,Licenciatura en Comunicación Social,1,CS-103,Taller de Comunicación Audiovisual I,Lenguajes y Comunicación Audiovisual,
+Ciencias Sociales y Humanidades,Licenciatura en Comunicación Social,2,CS-201,Sistemas Informáticos y Redes,Sistemas y Tecnologías,Marco Ético-Jurídico
+Ciencias Sociales y Humanidades,Licenciatura en Comunicación Social,2,CS-202,Taller de Comunicación Audiovisual II,Lenguajes y Comunicación Audiovisual,Sistemas y Tecnologías
+Economía y Administración,Contador Público,1,CP-101,Introducción a la Economía,Economía y Gestión,
+Economía y Administración,Contador Público,1,CP-102,Álgebra y Cálculo Financiero,Modelado Físico-Matemático,Economía y Gestión
+Economía y Administración,Contador Público,1,CP-103,Derecho Constitucional y Administrativo,Marco Ético-Jurídico,

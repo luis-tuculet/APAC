@@ -1,0 +1,28 @@
+# ==============================================================================
+# Tutor AI - Requerimientos de Software (Optimizado para CPU / Notebook Estándar)
+# ==============================================================================
+
+# Framework Web Asíncrono Liviano
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+python-multipart>=0.0.9
+
+# Persistencia y Encriptación Local (BYOK)
+sqlalchemy>=2.0.30
+cryptography>=42.0.8
+
+# LLM Providers (SDKs oficiales ultra-livianos, sin PyTorch forzoso)
+google-genai>=0.1.1
+groq>=0.9.0
+
+# Vector Database y Embeddings CPU-Only
+# chromadb utiliza duckdb/sqlite localmente con huella de RAM controlada (<200MB)
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+
+# Herramientas de soporte
+python-dotenv>=1.0.1
+aiofiles>=23.2.1
+numpy>=1.26.4
